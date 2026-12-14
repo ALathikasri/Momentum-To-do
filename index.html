@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>MOMENTUM — Make progress. Build consistency.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Momentum home">
+        <span class="brand-mark">M</span>
+        <span><strong>MOMENTUM</strong><small>MAKE EVERY DAY COUNT</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#tasks"><span>✓</span> My tasks <b id="navTaskCount">0</b></a>
+        <a class="nav-link" href="#calendar"><span>▦</span> Calendar</a>
+        <a class="nav-link" href="#affirmations"><span>✧</span> Affirmations</a>
+        <a class="nav-link" href="#focus"><span>◷</span> Focus room</a>
+        <a class="nav-link" href="#achievements"><span>✦</span> Achievements</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-quote"><span class="quote-spark">✳</span><p>Small steps every day add up to big change.</p><small>YOUR DAILY REMINDER</small></div>
+        <button id="themeToggle" class="theme-toggle" type="button"><span id="themeIcon">☾</span><span id="themeText">Dark mode</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow" id="todayLabel">YOUR PRODUCTIVITY SPACE</div><h1>Let's make <span>progress.</span></h1><p class="subheading">One task at a time. You've got this.</p></div>
+        <div class="top-actions"><div class="streak-pill"><span>🔥</span><strong id="streakCount">0</strong><small>DAY STREAK</small></div><div class="avatar">M</div></div>
+      </header>
+
+      <section class="welcome-banner">
+        <div class="welcome-copy"><span class="banner-kicker">YOUR MOMENTUM STARTS HERE</span><h2>Make today<br>count<span>.</span></h2><p>Turn your plans into progress. Every completed task is a win.</p><a href="#tasks" class="banner-link">View my tasks <span>→</span></a></div>
+        <div class="banner-art" aria-hidden="true"><div class="sun-orb"></div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-star star-a">✦</div><div class="art-star star-b">✳</div><div class="art-card"><span>DAILY PROGRESS</span><strong id="bannerProgress">0%</strong><div class="art-progress"><i id="bannerProgressBar"></i></div><small>Keep your momentum going</small></div><div class="art-confetti c1"></div><div class="art-confetti c2"></div><div class="art-confetti c3"></div></div>
+      </section>
+
+      <section class="panel calendar-panel" id="calendar">
+        <div class="panel-heading"><div><span class="section-kicker">PLAN YOUR DAYS</span><h2>Calendar <span class="heading-dot">.</span></h2></div><div class="calendar-controls"><button id="calendarPrev" class="calendar-nav" type="button" aria-label="Previous month">‹</button><strong id="calendarMonthLabel"></strong><button id="calendarNext" class="calendar-nav" type="button" aria-label="Next month">›</button></div></div>
+        <div class="calendar-weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="calendar-grid" id="calendarGrid" aria-label="Monthly task calendar"></div>
+        <div class="calendar-legend"><span><i class="calendar-dot due-dot"></i> Tasks due</span><span><i class="calendar-dot done-dot"></i> All completed</span><span><i class="calendar-dot today-dot"></i> Today</span></div>
+        <div class="calendar-day-details"><div><strong id="selectedDateLabel">Tasks for today</strong><small id="selectedDateCount">No tasks scheduled</small></div><div id="calendarDayTasks" class="calendar-day-tasks"></div></div>
+      </section>
+
+      <section class="panel affirmation-panel" id="affirmations">
+        <div class="affirmation-symbol">✧</div><div class="affirmation-copy"><span class="section-kicker">A LITTLE REMINDER FOR YOU</span><h2 id="affirmationText">I am capable of making meaningful progress, one step at a time.</h2><p>Take a breath. Trust your pace. Keep going.</p></div><button id="newAffirmation" class="affirmation-refresh" type="button">↻ New affirmation</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Productivity statistics">
+        <article class="stat-card stat-lilac"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon">✓</span></div><strong id="completedStat">0</strong><small>You've got this!</small></article>
+        <article class="stat-card stat-peach"><div class="stat-top"><span>Still in progress</span><span class="stat-icon">◷</span></div><strong id="remainingStat">0</strong><small>One step at a time</small></article>
+        <article class="stat-card stat-mint"><div class="stat-top"><span>Productivity score</span><span class="stat-icon">⚡</span></div><strong id="scoreStat">0<span class="score-unit"> pts</span></strong><small>Earn 10 points per task</small></article>
+        <article class="stat-card stat-yellow"><div class="stat-top"><span>Daily completion</span><span class="stat-icon">✦</span></div><strong id="rateStat">0%</strong><small id="rateCaption">Let's get started</small></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel task-panel" id="tasks">
+          <div class="panel-heading"><div><span class="section-kicker">YOUR WORKSPACE</span><h2>My tasks <span class="heading-dot">.</span></h2></div><span class="task-total" id="taskTotal">0 TASKS</span></div>
+          <form id="taskForm" class="task-form">
+            <div class="task-entry-row">
+              <label class="sr-only" for="taskInput">What do you want to get done?</label>
+              <input id="taskInput" type="text" maxlength="120" placeholder="What do you want to get done?" autocomplete="off">
+              <label class="priority-entry"><span>Priority</span><select id="priorityInput"><option value="medium">🟡 Medium</option><option value="high">🔴 High</option><option value="low">🟢 Low</option></select></label>
+              <button type="submit" class="add-button"><span>＋</span> Add task</button>
+            </div>
+            <div class="form-options">
+              <label><span>Category</span><select id="categoryInput"><option value="Study">📚 Study</option><option value="Personal">🌱 Personal</option><option value="Work">💻 Work</option><option value="Other">✨ Other</option></select></label>
+              <label><span>Due date</span><input id="dueDateInput" type="date"></label>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+          </form>
+          <div class="task-toolbar"><div class="filter-tabs" role="group" aria-label="Filter tasks"><button class="filter-btn active" data-filter="all" type="button">All <span id="allCount">0</span></button><button class="filter-btn" data-filter="active" type="button">Active <span id="activeCount">0</span></button><button class="filter-btn" data-filter="done" type="button">Done <span id="doneCount">0</span></button></div><button id="clearCompleted" class="text-button" type="button">Clear completed</button></div>
+          <div class="task-list" id="taskList" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState"><div class="empty-illustration">✦</div><strong>Your next win starts here</strong><p>Add a task and build your momentum.</p></div>
+        </section>
+
+        <section class="panel notes-panel" id="notes">
+          <div class="panel-heading"><div><span class="section-kicker">QUICK THOUGHTS</span><h2>Sticky notes <span class="heading-dot">.</span></h2></div><span class="notes-icon">✎</span></div>
+          <p class="panel-description">Jot down reminders, ideas or little things you don't want to forget.</p>
+          <form id="noteForm" class="note-form">
+            <label class="sr-only" for="noteInput">Write a quick note</label>
+            <textarea id="noteInput" maxlength="500" rows="3" placeholder="Write a note... an idea, a reminder, anything!"></textarea>
+            <div class="note-form-footer"><span id="noteCharCount">0 / 500</span><button class="note-add-button" type="submit">＋ Add note</button></div>
+            <p class="form-error" id="noteError" role="alert"></p>
+          </form>
+          <div class="sticky-notes-grid" id="stickyNotesList" aria-live="polite"></div>
+          <div class="notes-empty" id="notesEmpty">Your little corner for big ideas. ✨</div>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel focus-panel" id="focus">
+            <div class="panel-heading compact"><div><span class="section-kicker">DEEP WORK</span><h2>Focus room</h2></div><span class="focus-badge">25 MIN</span></div>
+            <p class="panel-description">A little focus goes a long way. Take a moment for what matters.</p>
+            <div class="timer-wrap"><svg class="timer-ring" viewBox="0 0 180 180" aria-label="Focus timer"><circle class="timer-track" cx="90" cy="90" r="78"></circle><circle class="timer-progress" id="timerProgress" cx="90" cy="90" r="78"></circle></svg><div class="timer-center"><strong id="timerDisplay">25:00</strong><span id="timerStatus">READY WHEN YOU ARE</span></div></div>
+            <div class="timer-controls"><button id="timerStart" class="timer-start" type="button">▶ Start focus</button><button id="timerReset" class="timer-reset" type="button" aria-label="Reset timer">↺</button></div>
+            <div class="focus-tip">✦ <span>Put distractions aside. You've got this.</span></div>
+          </section>
+
+          <section class="panel weekly-panel">
+            <div class="panel-heading compact"><div><span class="section-kicker">YOUR RHYTHM</span><h2>This week</h2></div><span class="week-icon">▥</span></div>
+            <div class="week-days" id="weekDays"></div>
+            <div class="week-footer"><span><i class="legend-dot"></i> Tasks completed</span><strong id="weekTotal">0 this week</strong></div>
+          </section>
+          <section class="panel backup-panel" id="backup">
+            <div class="panel-heading compact"><div><span class="section-kicker">YOUR DATA, YOURS</span><h2>Export & backup</h2></div><span class="backup-icon">↧</span></div>
+            <p class="panel-description">Keep a copy of your tasks and sticky notes, or restore them whenever you need.</p>
+            <div class="backup-actions"><button id="exportBackup" class="backup-primary" type="button">↓ Download full backup</button><button id="exportCsv" class="backup-secondary" type="button">Export tasks as CSV</button><label class="backup-secondary import-label" for="importBackup">↑ Restore from backup</label><input id="importBackup" type="file" accept=".json,application/json" hidden></div>
+            <small class="backup-hint">Full backup includes tasks, notes, completion history and theme settings.</small>
+          </section>
+
+          <section class="panel achievement-panel" id="achievements">
+            <div class="panel-heading compact"><div><span class="section-kicker">LITTLE WINS</span><h2>Achievements</h2></div><span class="trophy">🏆</span></div>
+            <div class="achievement-list" id="achievementList"></div>
+          </section>
+        </aside>
+      </div>
+      <footer class="footer"><span>© 2026 MOMENTUM</span><span>Built for progress, not perfection. <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
